@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تنزيل فيديوهات تيك توك</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 95%;
+            max-width: 520px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        p {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            margin-bottom: 14px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #f43f5e;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #e11d48;
+        }
+
+        .msg {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fecaca;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 16px;
+            font-size: 13px;
+            text-align: center;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>تنزيل فيديوهات تيك توك</h1>
+        <p>ألصق رابط الفيديو ثم اضغط تنزيل</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="msg">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="url" name="video_url" placeholder="ضع رابط TikTok هنا" required />
+            <button type="submit">تنزيل الفيديو</button>
+        </form>
+
+        <div class="footer">
+            استخدم الأداة فقط للمحتوى الذي تملك حق تنزيله أو إذن استخدامه.
+        </div>
+    </div>
+</body>
+</html>
